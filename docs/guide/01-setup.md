@@ -4,27 +4,16 @@ In this page you install the package, pick which models pstack uses, and run you
 
 ## Install the package
 
-pi-pstack runs on two other Pi packages: pi-subagents for every subagent, and pi-goal-x for runs that go until a check passes. pi-background-tasks is optional and gives long runs their wake-up timers. In a terminal, run:
+Install pi-subagents for delegated work. Add pi-loop for repeated work and pi-background-tasks for background commands and one-shot timers. In a terminal, run:
 
 ```text
 pi install npm:pi-subagents
-pi install npm:pi-goal-x
+pi install npm:@trevonistrevon/pi-loop
 pi install npm:pi-background-tasks
 pi install <pi-pstack source>
 ```
 
-Use the pi-pstack source from the [README](../../README.md). `pi list` shows the installed packages.
-
-If your Pi model is a `claude-bridge/...` model, give the pi-goal-x completion auditor a model outside claude-bridge. Otherwise the auditor inherits the bridge model, every request it makes fails, and goals pause instead of completing. Put this in `~/.pi/agent/pi-goal-x-settings.json`, replacing `<provider>/<model-id>` with any model `pi --list-models` shows that is not `claude-bridge/...`:
-
-```json
-{
-  "model": "<provider>/<model-id>",
-  "thinkingLevel": "high"
-}
-```
-
-Open sessions pick it up after a restart or `/goal-refresh`. [GAPS.md](../../GAPS.md) has the cause.
+Use the pi-pstack source from the [README](../../README.md). `pi list` shows the installed packages. You can skip pi-loop and pi-background-tasks for basic use. pi-goal-x is not required. Keep it if you use persistent goals separately.
 
 ## Pick your models
 

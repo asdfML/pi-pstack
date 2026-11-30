@@ -13,12 +13,12 @@ are recorded in [UPSTREAM.md](UPSTREAM.md). How the port differs from upstream i
 
 ## Install
 
-pi-pstack needs pi-subagents and pi-goal-x. pi-background-tasks is optional and gives long runs
-their wake-up timers.
+pi-pstack needs pi-subagents. Add pi-loop for repeated work and pi-background-tasks for
+background commands and one-shot timers. Neither is needed for basic use.
 
 ```text
 pi install npm:pi-subagents
-pi install npm:pi-goal-x
+pi install npm:@trevonistrevon/pi-loop
 pi install npm:pi-background-tasks
 pi install git:github.com/asdfML/pi-pstack
 ```

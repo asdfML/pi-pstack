@@ -99,7 +99,7 @@ from `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, not a full v0.15.42 import. The
 - Same-vendor cross-judging is skipped, not replaced with a judge from another connection to the
   same vendor. Arena still runs candidates and parent selection and discloses the omission.
 - Documentation and static checks are not live evaluations of How, Why, Recall, Interrogate,
-  Arena, Sharpen, or Autopilot. Live auth and goal caveats below still apply.
+  Arena, Sharpen, or Autopilot.
 
 ## Removed from the port
 
@@ -114,15 +114,15 @@ from `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, not a full v0.15.42 import. The
 
 ## Wake and loop mechanism
 
-Cursor's `/loop` serves three uses in pstack. The port maps them to Pi packages, which makes the
-port opinionated about the Pi stack.
+[Pi waits](skills/poteto-mode/references/pi-waits.md) uses pi-loop for the recurring Autopilot
+audit and work until a check passes. Existing event watchers and one-shot timers still use their
+native wakes. Visual parity retains a predicate per component. pi-loop needs a running Pi session.
+An audit tick can be delayed or coalesced while the coordinator is busy, and a final wake is not
+guaranteed at the loop limit.
 
-- Loop until a predicate uses pi-goal-x. Visual parity retains a predicate per component.
-- Periodic ticks and event wakes follow [Pi waits](skills/poteto-mode/references/pi-waits.md).
-  That procedure owns native completion, timer fallback, deduplication, and cleanup.
+### Earlier checks with pi-goal-x
 
-The following live checks predate the fidelity cleanup; they are evidence for those scenarios,
-not a fresh evaluation of every caller.
+These live checks describe the previous goal-based setup, not the current pi-loop workflows.
 
 Checked in phase 4 with `pi --mode rpc` (a live session; `pi -p` exits after one turn, so nothing
 can wake it): a pi-goal-x goal plus three 15-second `bg_run` timers wrote three ticks and completed
@@ -140,10 +140,7 @@ turns. pi-goal-x's `strictExecutionContract` setting removes them: the agent dec
 `update_goal({ continuation: { kind: "wait", deadline } })` after arming a timer, and the `bg_run`
 wake supersedes the wait. The same scenario took 6 turns instead of about 25. Strict mode is a user
 setting, and it pauses the goal after any turn that ends without a `ready` or `wait` declaration.
-Decision: pstack does not use strict mode and accepts the idle turns, because strict mode breaks
-goals under claude-bridge (below). If idle turns on hour-long ticks cost too much, pstack-claude
-(michael-denyer/pstack-claude) ships an in-session `/loop` and `schedule_wakeup` (MIT, about 230
-lines) to port instead.
+That setup did not use strict mode because it broke goals under claude-bridge (below).
 
 **pi-goal-x with pi-claude-bridge.** Two problems when the session model is a `claude-bridge` model
 (seen with pi-goal-x 0.32.3 and pi-claude-bridge 0.9.3):
@@ -159,11 +156,11 @@ lines) to port instead.
   claude-bridge instance, whose hook records the prompt in that instance's store, while the
   request still goes through the parent's provider and its store. Resolved by configuration: the
   auditor gets a model outside claude-bridge in `pi-goal-x-settings.json`, which approved and
-  completed a goal in a live run. The setup guide (`docs/guide/01-setup.md`) tells users to set it.
-- `update_goal` reaches the model turns after `create_goal`, not on the next turn, although
-  pi-goal-x adds it before each turn. Unconfirmed cause: Claude Code gets the tool list only when
-  the bridge starts a fresh query. In strict mode the goal pauses before the agent can declare
-  `wait`, which is why pstack does not use strict mode.
+  completed a goal in a live run.
+- `update_goal` reached the model turns after `create_goal`, not on the next turn, although
+  pi-goal-x added it before each turn. Unconfirmed cause: Claude Code gets the tool list only when
+  the bridge starts a fresh query. In strict mode the goal paused before the agent could declare
+  `wait`.
 
 ## Open questions
 
@@ -183,6 +180,6 @@ lines) to port instead.
 
 - **Package dependencies.** Pi packages cannot declare other Pi packages as dependencies;
   `dependencies` in `package.json` only covers npm modules imported by extensions. Required:
-  pi-subagents, pi-goal-x. Optional: pi-background-tasks, a todo tool, a question tool, an MCP
-  adapter for bound evidence sources. The README lists the `pi install` lines, and `/skill:setup-pstack`
+  pi-subagents. Optional: pi-loop for repeated work, pi-background-tasks, a todo tool, a question
+  tool, and an MCP adapter for bound evidence sources. The README lists the `pi install` lines, and `/skill:setup-pstack`
   checks which tools are present.
