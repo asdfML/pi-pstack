@@ -35,7 +35,7 @@ When the model file is missing and it matters, ask whether the user wants to pic
 
 ## Get set up
 
-1. Install pi-pstack and pi-subagents using the [README](../../README.md). Add pi-loop for repeated work and pi-background-tasks for background commands and timers.
+1. Install pi-pstack and pi-subagents using the [README](../../README.md). Add pi-background-tasks for background commands and timers.
 2. Run [`/skill:setup-pstack`](../setup-pstack/SKILL.md). It checks those packages, asks for a reasoning budget, maps a model to each role, and writes `pstack/models.md`. The file applies to the next subagent a skill spawns. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one. An existing app harness also satisfies the first offer.
 3. Start a real task with `/skill:poteto-mode`, a goal, and a check that can pass or fail.
 
@@ -43,7 +43,7 @@ Most workflow skills require an explicit command or a pointer from another skill
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/skill:setup-pstack` and pick a smaller budget or cheaper models. A role set to `inherit-parent` runs on the session's model, which saves tokens when the session runs on a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/skill:poteto-mode` for work that needs rigor.
 
-pi-pstack is the Pi port of pstack. Its skills use the Agent Skills format, so other tools can read them. Most workflow skills, including `/skill:poteto-mode`, `/skill:how`, and `/skill:teach`, use pi-subagents, some with per-role models. Repeated work in Pi uses pi-loop when available.
+pi-pstack is the Pi port of pstack. Its skills use the Agent Skills format, so other tools can read them. Most workflow skills, including `/skill:poteto-mode`, `/skill:how`, and `/skill:teach`, use pi-subagents, some with per-role models.
 
 ## Start a task with `/skill:poteto-mode`
 
@@ -109,7 +109,7 @@ Close calls:
 
 Not in pstack:
 
-- pstack has no loop skill. It uses pi-loop for the [Autopilot audit](../poteto-mode/references/pi-waits.md#autopilot-audit) and [work until a check passes](../poteto-mode/references/pi-waits.md#loop-until-a-check-passes). `bg_run` in pi-background-tasks wakes the agent when a command or one-shot timer ends.
+- pstack has no loop skill. The agent keeps working while it can make progress. `bg_run` in pi-background-tasks wakes the agent when a command or a one-shot timer ends, including the [Autopilot audit timer](../poteto-mode/references/pi-waits.md#autopilot-audit).
 - pstack has no skill-authoring skill. `/skill:poteto-mode write a skill for <workflow>` runs its authoring playbook.
 - pstack has no `orchestrate` skill. Orchestrate is a `/skill:poteto-mode` playbook. If a skill named `orchestrate` exists, another package provides it.
 

@@ -39,8 +39,8 @@ Reference for humans syncing upstream. Agents never read this file.
 | `git show origin/main:pstack/skills/...` | read from the installed package (`<pstack>/...`) |
 | Cursor restart | Pi restart; check `subagent({ action: "status" })` for surviving async runs |
 | `/<skill>` | `/skill:<skill>` |
-| `/loop until <predicate>` | [idle pi-loop](skills/poteto-mode/references/pi-waits.md#loop-until-a-check-passes) with the same predicate, per component for Visual parity |
-| `/loop <interval> <tick>` | optional pi-loop for the [Autopilot audit](skills/poteto-mode/references/pi-waits.md#autopilot-audit), otherwise periodic continuation per [Pi waits](skills/poteto-mode/references/pi-waits.md) |
+| `/loop until <predicate>` | keep working toward the same predicate, per component for Visual parity. [Wait for a wake](skills/poteto-mode/references/pi-waits.md) only when no next step can run |
+| `/loop <interval> <tick>` | one-shot `bg_run` timer, rearmed if work remains, per [Pi waits](skills/poteto-mode/references/pi-waits.md#autopilot-audit) |
 | event watcher that wakes the parent | native completion first, per [Pi waits](skills/poteto-mode/references/pi-waits.md) |
 | `AskQuestion` | ask the user (structured question tool when available) |
 | `~/.cursor/projects/*/agent-transcripts` | workspace-attributed Pi sessions and the active branch per [Pi transcripts](skills/poteto-mode/references/pi-transcripts.md), honoring the configured agent directory |

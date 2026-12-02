@@ -32,7 +32,7 @@ Walk through what each line buys you:
 - "done means..." turns the goal into checks every iteration can run.
 - "fresh worktree off `<base>`" keeps the run from colliding with anything else you have open.
 - "don't ask me before committing" pre-answers the permission the agent would otherwise block on.
-- "run until done" tells the agent to repeat work with pi-loop while it can make progress. The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) waits on an event or timer when the next step cannot run yet. Leave Pi running to receive those wakes.
+- "run until done" tells the agent to keep working while it can make progress. The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) waits for a background command, event, or timer when the next step cannot run yet. Leave Pi running to receive those wakes.
 - The escape hatch lets it stop at a genuine dead end and write up why, which beats eight hours of creative goal reinterpretation.
 
 Because you'll review this work after stepping away, `/skill:poteto-mode` routes it through [`/skill:figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs the run's phases before any code and wires in the decision log.

@@ -4,16 +4,15 @@ In this page you install the package, pick which models pstack uses, and run you
 
 ## Install the package
 
-Install pi-subagents for delegated work. Add pi-loop for repeated work and pi-background-tasks for background commands and one-shot timers. In a terminal, run:
+Install pi-subagents for delegated work. Add pi-background-tasks for background commands and one-shot timers. In a terminal, run:
 
 ```text
 pi install npm:pi-subagents
-pi install npm:@trevonistrevon/pi-loop
 pi install npm:pi-background-tasks
 pi install <pi-pstack source>
 ```
 
-Use the pi-pstack source from the [README](../../README.md). `pi list` shows the installed packages. You can skip pi-loop and pi-background-tasks for basic use. pi-goal-x is not required. Keep it if you use persistent goals separately.
+Use the pi-pstack source from the [README](../../README.md). `pi list` shows the installed packages. You can skip pi-background-tasks for basic use. pi-goal-x is not required. Keep it if you use persistent goals separately.
 
 ## Pick your models
 

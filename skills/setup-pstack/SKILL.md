@@ -14,8 +14,8 @@ Write `pstack/models.md` in the Pi agent directory (`$PI_CODING_AGENT_DIR` when 
 Look at the tools this session exposes. If only the `subagents_enable` loader is present, call it first. It counts as `subagent` being present.
 
 - `subagent` (pi-subagents) is required. Every fan-out skill and every poteto-mode delegate runs through it. If it is missing, stop and tell the user to run `pi install npm:pi-subagents`.
-- For repeated work, check `LoopList`, `LoopCreate`, `LoopUpdate`, and `LoopDelete` (pi-loop). If missing, mention `pi install npm:@trevonistrevon/pi-loop` and continue setup.
-- Optional: a structured question tool, a todo tool, `bg_run` (pi-background-tasks), and an MCP gateway such as `mcp` (pi-mcp-adapter) for evidence sources. Report which are present. Do not push installs.
+- For background commands and audit timers, check `bg_run` (pi-background-tasks). If missing, mention `pi install npm:pi-background-tasks` and continue setup.
+- Optional: a structured question tool, a todo tool, and an MCP gateway such as `mcp` (pi-mcp-adapter) for evidence sources. Report which are present. Do not push installs.
 
 Then run `subagent({ action: "list" })`. It must show `poteto-agent`, `general-purpose`, `general-purpose-readonly`, and `comment-sicko`. If any is missing, the pstack package is not installed as a Pi package. Tell the user to `pi install` it.
 

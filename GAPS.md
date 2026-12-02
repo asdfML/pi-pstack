@@ -114,15 +114,15 @@ from `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, not a full v0.15.42 import. The
 
 ## Wake and loop mechanism
 
-[Pi waits](skills/poteto-mode/references/pi-waits.md) uses pi-loop for the recurring Autopilot
-audit and work until a check passes. Existing event watchers and one-shot timers still use their
-native wakes. Visual parity retains a predicate per component. pi-loop needs a running Pi session.
-An audit tick can be delayed or coalesced while the coordinator is busy, and a final wake is not
-guaranteed at the loop limit.
+[Pi waits](skills/poteto-mode/references/pi-waits.md) uses one-shot `bg_run` timers for the hourly
+Autopilot audit. The coordinator rearms the timer after each audit while delegated work remains.
+Work continues in the current turn when the next step can run. Visual parity retains a predicate
+per component. Background wakes still need a running Pi session. Whether a host keeps the
+session alive while a timer runs depends on the host.
 
 ### Earlier checks with pi-goal-x
 
-These live checks describe the previous goal-based setup, not the current pi-loop workflows.
+These live checks describe the previous goal-based setup, not the current workflows.
 
 Checked in phase 4 with `pi --mode rpc` (a live session; `pi -p` exits after one turn, so nothing
 can wake it): a pi-goal-x goal plus three 15-second `bg_run` timers wrote three ticks and completed
@@ -180,6 +180,6 @@ That setup did not use strict mode because it broke goals under claude-bridge (b
 
 - **Package dependencies.** Pi packages cannot declare other Pi packages as dependencies;
   `dependencies` in `package.json` only covers npm modules imported by extensions. Required:
-  pi-subagents. Optional: pi-loop for repeated work, pi-background-tasks, a todo tool, a question
-  tool, and an MCP adapter for bound evidence sources. The README lists the `pi install` lines, and `/skill:setup-pstack`
+  pi-subagents. Optional: pi-background-tasks, a todo tool, a question tool, and an MCP adapter
+  for bound evidence sources. The README lists the `pi install` lines, and `/skill:setup-pstack`
   checks which tools are present.
