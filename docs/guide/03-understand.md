@@ -56,7 +56,7 @@ Teaching helps the agent as much as you. An agent that has to explain its work m
 /skill:recall catch me up on the export work from last week
 ```
 
-[`/skill:recall`](../../skills/recall/SKILL.md) mines your own recent chats plus the shared record (issues, prior fixes, errors still firing) and hands back a brief on where things stand and what's next. Recall owns its parallel investigators for the shared record and uses the [shared source recipes](../../skills/poteto-mode/integrations/source-playbook.md) through project bindings. It does not delegate that sweep to Why. Your old chats hold context that a fresh agent lacks, so start new work on an old topic by loading it first, then hand over the new input:
+[`/skill:recall`](../../skills/recall/SKILL.md) checks Pi, BB and T3 Code for chats from the current project's checkouts over the last seven days, including archived BB and T3 Code threads. [Chat history](../../skills/recall/references/chat-history.md) describes how it matches workspace paths and reads each source. Recall also checks the shared record (issues, prior fixes, errors still firing) using the [source recipes](../../skills/poteto-mode/integrations/source-playbook.md) through project bindings. It owns those investigators rather than delegating the sweep to Why. Start new work on an old topic by loading the prior context, then hand over the new input:
 
 ```text
 /skill:recall my work on the virtualized list from yesterday, then read this bug report.
