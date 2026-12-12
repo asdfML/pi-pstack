@@ -32,7 +32,7 @@ Reference for humans syncing upstream. Agents never read this file.
 | `run_in_background: true` | `async: true` |
 | `model: <slug>` | `model: "<provider>/<id>[:<thinking>]"` from the user's roles file |
 | `-fast` model slugs, fast mode | no fixed slugs or automatic service tier selection; keep the user's model and provider settings |
-| `~/.cursor/rules/pstack-models.mdc` | `pstack/models.md` in `$PI_CODING_AGENT_DIR`, else `~/.pi/agent`; 13 editable role assignments |
+| `~/.cursor/rules/pstack-models.mdc` | `pstack/models.md` in `$PI_CODING_AGENT_DIR`, else `~/.pi/agent`; 9 editable role assignments |
 | `inherit-parent` role alias | explicit `model: "inherit"`, without a reasoning override; omission can select agent defaults |
 | `environment: "cloud"` | local runnable checkouts per [Pi isolation](skills/poteto-mode/references/pi-isolation.md), not separate VMs |
 | agent store (path in the system prompt) | `.pi/pstack/store/` in the main checkout, excluded with the rest of `.pi/pstack/` through `.git/info/exclude` (**Store** in poteto-mode) |
@@ -72,10 +72,8 @@ step 7, offers Lessons in step 8, verification in step 10, formal verification i
 Automatic routing is a [manual opt-in recipe](docs/guide/09-make-it-yours.md#opt-into-automatic-routing-manually),
 not a setup step. Setup does not maintain `defaultReads`. Package agents explicitly inherit global
 and project context, subject to user overrides.
-Orchestrate follows the upstream owner-per-PR protocol without the old `orch` CLI. Map the Project
-tracker and store to `orchestrate/<project-slug>/notes.md` under the existing shared Store. Use Pi
-worker continuity only for state that needs it, not transcript fork as a substitute for a worker's
-checkout or live processes. Keep conditional PR/CI subscriptions and disclose missing event delivery.
+Large, cross-cutting or unattended work routes to `figure-it-out`. Multi-phase planning stops
+at the plan and waits for the operator's explicit go.
 Formal verification generation and maintenance, statechart and ketchup-video are now imported. Keep statechart's executable logic and corpus unchanged; retain only the documented strict-typecheck corrections. Generated formal verify skills use the project's `.agents/skills/`. Renderer choice is the user's; the upstream Pele recipe remains conditional.
 
 `node tools/check-docs.mjs` ports the upstream documentation check without its monorepo root or
@@ -100,11 +98,11 @@ A preferred phrasing, an extra workflow gate, or a different architecture is not
 | Worker API and lifecycle | Pi uses `subagent`, asynchronous completion notifications, supported `steer` and `resume` actions, and explicit report `output` bindings. A transcript fork is not a copy of another worker's checkout or process. | Fresh workers for independent tasks, complete context in briefs, ownership of results and bounded retries. |
 | Model selection | User-selected roles live in `pstack/models.md` in the Pi agent directory. There are no fixed provider or model defaults. `inherit-parent` launches with native `model: "inherit"`, not omission. | Editable role assignments, same-family fallback, default panel sizes and explicit custom panel lengths. |
 | Reasoning budgets | Setup applies one of three budgets to each role. Select a supported level at or below `xhigh` and Pi's ceiling, without changing model identity. | At launch panel seats keep their listed levels. Verification uses the worker level. Other roles adjust to the task. |
-| Review independence | Model identity determines family and vendor, not the provider connection name. Missing independence is disclosed. | Arena skips an ineligible cross-vendor judge as upstream permits. Orchestrate still requires an eligible different-family verifier for a merge pass. No same-vendor waiver is invented. |
+| Review independence | One provider and model can run every role. Use a fresh agent for a second opinion, trail review or judge. | No self-review. Eval judges see anonymized outputs, not model identities. |
 | Agent context | Package agent profiles inherit project and global context, subject to user overrides. Hidden workflow skills are reached through an explicit path, with package discovery as fallback. | Workers receive their instructions and external Lessons. Setup does not maintain a separate default-reading framework. Read-only profiles narrow the tool list but still allow shell commands; they are not filesystem or network sandboxes. |
 | Isolation | Local workers use runnable separate checkouts and scoped dirty-input transfer rather than assuming separate machines. Shared host resources need separate ports/resources or serialization. | Independent attempts, one writer per checkout, protected Git state and honest verification limits. |
-| Store and tracker | The shared Store is `.pi/pstack/store/` in the main checkout. Orchestrate keeps a coordinator-owned `notes.md` tracker there. | Durable program context without recreating the removed bookkeeping CLI, inbox database or computed frontier engine. |
-| Wakes and waiting | Native owned-task completion comes first. External event availability is conditional. The shared [Pi waits](skills/poteto-mode/references/pi-waits.md) procedure owns supported watcher/timer fallbacks. | Checkable exit conditions and caller exclusions remain authoritative. Orchestrate's no-polling rule excludes the integration contract's polling and timer-based watch fallbacks. Missing event delivery is reported, not replaced with a polling service. |
+| Store | The shared Store is `.pi/pstack/store/` in the main checkout. | Plans and decision trails survive worktree changes. |
+| Wakes and waiting | Native owned-task completion comes first. External event availability is conditional. The shared [Pi waits](skills/poteto-mode/references/pi-waits.md) procedure owns supported watcher/timer fallbacks. | Checkable exit conditions and caller exclusions remain authoritative. Missing event delivery is reported, not replaced with a polling service. |
 | Transcripts | Pi session JSONL must be attributed to the intended parent and active branch. Child receipts identify child reports. See [Pi transcripts](skills/poteto-mode/references/pi-transcripts.md). | The correct task window and evidence, without scanning unrelated private sessions or substituting a child's session. |
 | External tools | [Integration bindings](skills/poteto-mode/references/integrations.md) select the project's forge, CI and evidence sources. Shared source recipes retain usable lookup instructions without the retired dispatcher. | Mandatory evidence searches, live-state checks and publication safety. Installed tools never override an explicit binding. An unbound GitHub remote retains the documented package forge default. |
 | Skill amendments | Changes learned during use of pstack become external Lessons. Other installed skills are copied to an approved project/user location before editing. | User approval, safe mutation boundaries and Reflect's prohibition on push or PR creation. |
@@ -113,10 +111,8 @@ A preferred phrasing, an extra workflow gate, or a different architecture is not
 | Chart rendering | The Mermaid renderer is user-selected. The full upstream Pele recipe remains available when selected. | Statechart semantics, bug marks, graph limits and readable chart/report handoff. Pinned TLC/Java dependencies are implementation requirements, not a mandatory renderer or service. |
 | Video delivery | Embed video only when the client supports it; otherwise link the rendered file. Pi has no native video message-content variant. | The original catch-up window, read-only exception outside the repository, calls-only render failure, subtitles and validation of the rendered file before either delivery form. |
 
-Default panels have three inherited seats, not three guaranteed model identities. The default
-inherited Arena judge pool is ineligible, so the cross-vendor judge is skipped and disclosed unless
-the user configures an eligible pool. Architect's runner template therefore says each runner uses
-its selected model, rather than claiming every selected identity differs.
+Default panels have three inherited seats. Arena uses the first available judge in the configured
+pool, or the parent model for a missing pool or `inherit-parent`. The judge is a separate agent.
 
 The shared Pi references hold operational procedures, not a translation glossary or a new workflow
 framework. Callers keep their original task-specific obligations.

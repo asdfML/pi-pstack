@@ -48,7 +48,7 @@ Right after a task that taught you something, run:
 /skill:reflect that took way too long. capture what we learned so the next run doesn't repeat it.
 ```
 
-[`/skill:reflect`](../../skills/reflect/SKILL.md) sends the transcript to three parallel reviewers, then a synthesizer sorts the proposals into `Accepted`, `Rejected`, and `Backlog` and waits for your approval before any skill changes. A change to a pstack skill lands as a lesson file outside the package, in the project's `.pi/pstack/lessons/` or your own `pstack/lessons/` in the Pi agent directory, so `pi update` keeps it. For another installed package, Reflect copies the skill into a project or user skill directory and edits that copy after approval, not the installed cache. It never pushes or opens a PR. Approve a proposal only if it would change a future decision. One weird session is an anecdote, not a rule.
+[`/skill:reflect`](../../skills/reflect/SKILL.md) reads the transcript, keeps only lessons that would change a future agent's work, and sorts the proposals into `Accepted`, `Rejected`, and `Backlog`. It waits for your approval before any skill changes. A change to a pstack skill lands as a lesson file outside the package, in the project's `.pi/pstack/lessons/` or your own `pstack/lessons/` in the Pi agent directory, so `pi update` keeps it. For another installed package, Reflect copies the skill into a project or user skill directory and edits that copy after approval, not the installed cache. It never pushes or opens a PR. Approve a proposal only if it would change a future decision. One weird session is an anecdote, not a rule.
 
 ## Fix the environment with `/skill:correct`
 
@@ -190,7 +190,7 @@ When a skill keeps missing and you know what it should do, change and test it in
 
 Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.
 
-The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) is built around one failure mode, the observer effect. An agent that knows it's being evaluated behaves differently. So candidate agents get an organic-looking task in sanitized directories, never the words "eval" or "candidate", and never each other's existence. Deterministic checks run first. When they don't decide the outcome, one judge from another vendor scores outputs under neutral labels. The agent checks which files each candidate actually read, not what it claims.
+The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) is built around one failure mode, the observer effect. An agent that knows it's being evaluated behaves differently. So candidate agents get an organic-looking task in sanitized directories, never the words "eval" or "candidate", and never each other's existence. Deterministic checks run first. When they don't decide the outcome, one fresh judge scores outputs under neutral labels. The agent checks which files each candidate actually read, not what it claims.
 
 Read every output yourself before accepting the verdict. If you disagree with the judge, suspect the rubric before you suspect your judgment.
 

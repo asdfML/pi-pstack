@@ -28,15 +28,19 @@ test("Pi passes the same absolute worker instruction to direct and nested agents
   assert.match(text("agents/poteto-agent.md"), /Read `worker.md` first/);
 });
 
-test("trail review requires another vendor, not a different effort on the same model", () => {
+test("one provider can run the panel, judge and trail review without self-review", () => {
+  const arena = text("skills/arena/SKILL.md");
+  assert.match(arena, /one fresh judge/);
+  assert.match(arena, /For `inherit-parent` or a missing pool, pass `model: "inherit"`/);
   const trail = text("skills/show-me-your-work/SKILL.md");
-  assert.match(trail, /another vendor's model/);
-  assert.match(trail, /cross-vendor review did not run/);
-  assert.doesNotMatch(trail, /use another reasoning level/);
+  assert.match(trail, /fresh `general-purpose-readonly` subagent/);
+  assert.match(trail, /Self-review is not a substitute/);
+  for (const name of ["arena", "setup-pstack", "poteto-mode", "show-me-your-work", "no-prose"]) {
+    assert.doesNotMatch(text(`skills/${name}/SKILL.md`), /another vendor|different (?:vendors?|providers?|model family)|vendor other than|never from the parent's vendor/i, name);
+  }
 });
 
-test("Pi adapters preserve Lessons and selected model identities", () => {
+test("Babysit preserves external Lessons", () => {
   const babysit = text("skills/poteto-mode/playbooks/babysit.md");
   assert.ok(babysit.includes("candidate in the project lessons file"));
-  assert.ok(text("skills/architect/references/runner-prompt.md").includes("each on its selected model"));
 });

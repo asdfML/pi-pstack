@@ -5,7 +5,7 @@ revisit.
 
 ## Limitations versus Cursor
 
-- **No automatic per-worker VM provisioning.** Upstream `swarm` and `orchestrate` give each worker
+- **No automatic per-worker VM provisioning.** Upstream `swarm` gives each worker
   its own cloud VM: its own checkout, ports, and CPU. This port launches local workers on a shared
   host by default. This is a port limitation, not a claim that Pi has no remote execution support.
   The shared [Pi isolation procedure](skills/poteto-mode/references/pi-isolation.md) covers runnable
@@ -16,10 +16,8 @@ revisit.
   checkout without stashing or committing the user's work. An output directory alone is not
   a checkout. Reproduction setup is conditional on the work being run, not a universal gate.
 - **No skill-authoring loop.** Cursor's built-in `create-skill` runs draft, test, and iterate
-  loops and a description-optimization loop. Pi has only its skills documentation, so `reflect`
-  and the authoring playbook describe those loops in prose.
-- **Scale.** `orchestrate` assumes dozens to hundreds of subagents. Local parallelism is bounded
-  by the machine and pi-subagents concurrency limits.
+  loops and a description-optimization loop. The Pi authoring playbook uses Pi's skills
+  documentation and local checks.
 
 ## External integrations
 
@@ -38,9 +36,6 @@ What remains:
 - Bindings stay out of git through `.git/info/exclude`, and git treats excluded files as
   disposable. Checking out a branch that commits `.pi/pstack/` replaces the local files, and
   switching back deletes them. The scripts skip such a layer, but the local copy is already gone.
-- Orchestrate uses PR and CI event subscriptions only when the bound tools provide them. Native
-  subagent completion wakes are not forge events. Without external event delivery, report that
-  limitation rather than promising unattended PR/CI monitoring or adding a polling loop.
 - `worktree-audit.sh` reads PR state only when the forge resolves to `github-gh` or `origin`. Any
   other forge leaves the PR column at `-`.
 - The package ships recipes only for `github-gh` and `origin`, plus the shared source playbooks in `skills/poteto-mode/integrations/sources/`
@@ -82,26 +77,17 @@ The original import remains v0.15.25. Existing-workflow and minor changes are pa
 from `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, not a full v0.15.42 import. The
 [coverage manifest](docs/guide/upstream-01542-coverage.md) classifies changes at that revision.
 [Selected changes through v0.15.51](UPSTREAM.md#selected-changes-through-v01551) include Windows
-support for Statechart, but not Lean 4. We retain parallel Architect and Reflect, Orchestrate,
-and the multi-phase plan validator.
+support for Statechart, but not Lean 4.
 
 - Formal verification generation and maintenance, statechart, and ketchup-video are imported.
   Statechart retains its pinned TLC, Java and test dependencies. Rendering uses the user's chosen
   Mermaid renderer, with the upstream Pele recipe available when selected. Text and tooling checks
   do not establish live agent behavior for generated proofs or rendered catch-up videos.
-- Orchestrate now follows the upstream owner-per-PR protocol without `orch`. Its lightweight
-  tracker is `orchestrate/<project-slug>/notes.md` under the existing shared Store. Existing old
-  program files are not deleted or converted automatically. When picking up an old program,
-  reconcile its PRs and current heads into the tracker before resuming work.
-- Orchestrate requires a different-model-family verifier for each PR's merge pass. A single vendor
-  does not imply multiple families are available. If no eligible verifier is available, report the
-  gap without treating author verification as the required pass.
 - Fixed model defaults remain excluded. Setup keeps user-selected models and `inherit-parent`.
 - External Lessons handle amendments to pstack. Reflect edits an approved project or user copy
   of other installed skills, never their installed cache, and never pushes or opens a PR.
-- Same-vendor cross-judging is skipped, not replaced with a judge from another connection to the
-  same vendor. Arena still runs candidates and parent selection and discloses the omission.
-  Show-me-your-work reports an unavailable cross-vendor review in its Attention section.
+- One provider can run every role. A fresh judge or reviewer can use the author's model.
+  This separates the agents' work, but does not give a second model's perspective.
 - Documentation and static checks are not live evaluations of How, Why, Recall, Interrogate,
   Arena, Sharpen, or Autopilot.
 

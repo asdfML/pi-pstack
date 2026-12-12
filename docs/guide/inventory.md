@@ -1,6 +1,6 @@
 # Bundled inventory
 
-The package ships 62 skills, including 38 commands and 24 principles, with 23 playbooks and 4 agents.
+The package ships 62 skills, including 38 commands and 24 principles, with 22 playbooks and 4 agents.
 
 Run `node tools/check-docs.mjs` from the package root to check this inventory against the tree.
 This reference lists files, not a recommended sequence of invocations.
@@ -87,7 +87,6 @@ This reference lists files, not a recommended sequence of invocations.
 - [investigation](../../skills/poteto-mode/playbooks/investigation.md)
 - [multi-phase-plan](../../skills/poteto-mode/playbooks/multi-phase-plan.md)
 - [opening-a-pr](../../skills/poteto-mode/playbooks/opening-a-pr.md)
-- [orchestrate](../../skills/poteto-mode/playbooks/orchestrate.md)
 - [pause-safely](../../skills/poteto-mode/playbooks/pause-safely.md)
 - [perf-issue](../../skills/poteto-mode/playbooks/perf-issue.md)
 - [prototype](../../skills/poteto-mode/playbooks/prototype.md)

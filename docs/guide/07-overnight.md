@@ -65,13 +65,13 @@ When you're back, ask for the run in review form:
 /skill:show-me-your-work catch me up on what you did last night
 ```
 
-Before the skill hands back its summary, it spawns a reviewer on another vendor's model to read the trail and the transcript. If no eligible reviewer can run, it tells you why the review did not run. The reply ends with an Attention section listing what deserves your scrutiny. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
+Before the skill hands back its summary, it spawns a fresh reviewer to read the trail and the transcript. The reviewer can use the same model. The reply ends with an Attention section listing what deserves your scrutiny. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
 
 For a quick status instead of an audit, run [`/skill:ketchup`](../../skills/ketchup/SKILL.md) in the chat that ran the work. It reads only, and tells you in plain words what changed since your last message, with the screenshots and small diagrams the work produced. Then it lists each call waiting on you, such as a merge, an approval, or a choice between options, with its pick, the evidence, and the risk, so you can decide from the reply alone.
 
 ## When the night holds a queue, not a task
 
-The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Three playbooks scale the same trust up.
+The contract above drives one task to one finish condition. Some nights hold more, a queue of independent changes or a whole program. Two playbooks and one skill scale the same trust up.
 
 [Autopilot-full](../../skills/poteto-mode/playbooks/autopilot-full.md) runs a queue of independent PRs to merged. Each PR gets one owner agent that carries it from build through merge, and no owner merges on its own verdict. A swarm of fresh verifiers checks the owner's code-ready head. A later rebase or minor fix gets one fresh verifier, and only new behavior or a large new diff calls the full swarm again. A wording-only change needs no verifier. Only a clean verdict on the patch that merges authorizes the merge:
 
@@ -87,15 +87,15 @@ The contract above drives one task to one finish condition. Some nights hold mor
 
 Owners push each finished unit before starting the next. Fix rounds keep their verified base unless trunk conflicts, breaks CI, or changes the same files concurrently. A claimed blocker needs a demonstrated failure on the attempted path, not a prediction. Pre-existing base problems that do not block the task are reported without stopping the work.
 
-[Orchestrate](../../skills/poteto-mode/playbooks/orchestrate.md) is for a program that outlives any single agent: multi-day, many stacked PRs, fleets of subagents under one standing coordinator chat. The coordinator decides which agent does each piece of work, checks what each one produces, and never writes code itself. If one agent could finish the work in a session, the playbook itself routes you back to the overnight contract above:
+A whole program, such as a migration across many packages, has no playbook of its own. `/skill:poteto-mode` routes large or cross-cutting work to [`/skill:figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs one rigorous run for it:
 
 ```text
-/skill:poteto-mode orchestrate the store migration. own it until every package is converted and merged. i'll check in twice a day.
+/skill:poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.
 ```
 
 ## Run many projects in parallel
 
-Give one coordinator session to each project. The coordinator doesn't write code. It directs subagents, which run on this machine in their own worktrees, so the machine and the Pi session stay up while the work runs. That's the shape the Orchestrate playbook expects. Start your prompts to the coordinator with `/skill:poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review. Each PR has one owner from build through merge and an independent verifier for its current head. The coordinator keeps the tracker at `orchestrate/project-slug/notes.md` under the shared store, `.pi/pstack/store/` in the main checkout, with briefs and evidence beside it so a fresh session can pick the project back up. Orchestrate uses native subagent completions and available PR/CI subscriptions, not a bookkeeping CLI or polling loop.
+Give one coordinator session to each project. The coordinator doesn't write code. It directs subagents, which run on this machine in their own worktrees, so the machine and the Pi session stay up while the work runs. Start your prompts to the coordinator with `/skill:poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review.
 
 A few habits help:
 

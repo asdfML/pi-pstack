@@ -50,22 +50,16 @@ The default for every role is `inherit-parent`. Pass `model: "inherit"` to selec
 | `perf-issue` | `xhigh` |
 | `hillclimb` | `xhigh` |
 | `judgment and prose` | `xhigh` |
-| `hardest tasks` | `xhigh` |
-| `reflect tooling` | `high` |
-| `reflect judgment, divergent, synthesizer` | `xhigh` |
 | `arena runners` | `high` |
 | `arena cross-judge pool` | `high` |
 | `swarm workers` | `high` |
-| `architect runners` | `high` |
 | `interrogate reviewers` | `high` |
 
 `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the reasoning suffix of every explicit model in the role, panel entries included, to the role's target. `inherit-parent` takes no suffix and does not change.
 
 Use the current Pi model metadata (`reasoning` and `thinkingLevelMap`) to choose the highest supported level at or below the target and any configured thinking ceiling. A non-reasoning model supports only `off`. For reasoning models without a level map, Pi core supports through `high`; `null` excludes a level and `xhigh` requires an explicit mapping. Select the level before launch rather than relying on Pi's runtime clamp, which can choose a higher level. The lower fallback ladder also includes `minimal` and `off`. If no supported level fits, or metadata is unavailable, mark the role as needing a choice. Never substitute a different model merely to obtain an effort level. Do not rewrite Pi defaults or agent overrides. Per-run model selection follows Pi's normal precedence; configured thinking defaults, ceilings and model-scope policies still apply.
 
-**(c) Show the roles and confirm.** Show every role with its value, marking any model not in the detected set as needing a choice. Also list each line step 4 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` as the options. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, `inherit-parent` entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a model vendor other than the parent's, in list order, so order it by preference. Follow Arena's Phase C eligibility and skip rules. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
-
-**(d) Check panel diversity.** A panel catches more when its entries come from different model families. If every panel entry resolves to one family, `inherit-parent` included, tell the user that model diversity is reduced. When the detected set has models from another family, offer to put them on the panels.
+**(c) Show the roles and confirm.** Show every role with its value, marking any model not in the detected set as needing a choice. Also list each line step 4 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` as the options. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, `inherit-parent` entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries entries in list order, so order them by preference. A fresh judge can use the same model and provider as the parent or a runner. Follow Arena's Phase C eligibility and skip rules. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 6. Validate
 
@@ -85,13 +79,9 @@ bug-fix: inherit-parent
 perf-issue: inherit-parent
 hillclimb: inherit-parent
 judgment and prose: inherit-parent
-hardest tasks: inherit-parent
-reflect tooling: inherit-parent
-reflect judgment, divergent, synthesizer: inherit-parent
 arena runners: inherit-parent, inherit-parent, inherit-parent
 arena cross-judge pool: inherit-parent
 swarm workers: inherit-parent
-architect runners: inherit-parent, inherit-parent, inherit-parent
 interrogate reviewers: inherit-parent, inherit-parent, inherit-parent
 ```
 

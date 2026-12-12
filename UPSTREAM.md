@@ -21,10 +21,12 @@ This is a partial port. The import baseline and package version are unchanged.
 - Statechart takes the Windows and CRLF fixes from [0b46ec3](https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3),
   before Lean 4. See [source differences](PORTING.md#minimal-verified-upstream-corrections).
 - Setup maps `unlimited` to `large`. Dispatch caps reasoning at `xhigh` and keeps panel levels
-  fixed. Show-me-your-work requires another vendor for trail review. No automatic speed selection.
-- Keep Orchestrate, multi-phase plans with `check-plan.mjs`, parallel Architect and Reflect,
-  and their model roles. Keep the user-selected `hardest tasks` role, retired upstream, with
-  an `xhigh` base. Do not import fixed model defaults or Lean 4.
+  fixed. No automatic speed selection. The nine roles match upstream without fixed models.
+- Architect sketches two designs and calls Arena for large or contested work. Reflect reads the
+  transcript itself. The five-step plan replaces the template and `check-plan`. Large programs
+  route to `figure-it-out` instead of Orchestrate.
+- Unlike upstream, a fresh reviewer or judge can use the same model and provider as the author.
+  Eval and no-prose retain blinded grading. Lean 4 is not imported.
 
 ### v0.15.42
 
@@ -42,7 +44,7 @@ Sharpen's preliminary answers and prompt rewrite, dependency-only Autopilot-stac
 rules, Ketchup completeness, minor script and prose changes, and matching help and guide updates.
 The earlier partial port included the `orch` active-PR selection correction from
 cursor/plugins@3c596e701b5ca3d213e072464eec36baf0dee3e7. It is superseded by the pinned upstream
-Orchestrate rewrite and CLI deletion. Orchestrate now uses one owner per PR, current-head independent
+Orchestrate rewrite and CLI deletion. At v0.15.42, Orchestrate used one owner per PR, current-head independent
 verification, a lightweight `notes.md` tracker under the existing Store, and available event
 subscriptions. Pi checkout isolation, supported worker continuity, and configurable forge/CI
 operations replace the platform-specific calls. No replacement bookkeeping CLI is introduced.

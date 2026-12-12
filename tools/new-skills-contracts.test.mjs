@@ -25,7 +25,9 @@ test("no-prose uses project skills and Eval follows only attributable Pi transcr
   const evaluation = text("skills/poteto-mode/playbooks/eval.md");
   assert.ok(evaluation.includes("../references/pi-transcripts.md"));
   assert.match(evaluation, /receipt or status/);
-  assert.match(evaluation, /vendor other than yours/);
+  assert.match(evaluation, /one fresh blinded judge/);
+  assert.doesNotMatch(evaluation, /vendor other than|different models/);
+  assert.match(audit, /separate blinded judge/);
 });
 
 test("formal verification retains mutation, sync and product-code boundaries", () => {

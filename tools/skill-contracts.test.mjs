@@ -40,14 +40,15 @@ test("Swarm preserves same-family fallback and isolated code checkouts", () => {
   assert.ok(!body.includes("Give those workers separate output directories instead."));
 });
 
-test("Reflect preserves same-family fallback before parent inheritance", () => {
+test("Reflect reads the transcript directly and asks before editing", () => {
   const body = skill("reflect");
-  assert.match(body, /closest valid model of the same family/);
-  assert.match(body, /Never retry a rejected model/);
+  assert.match(body, /Read the whole transcript/);
+  assert.match(body, /wait for approval before editing/);
+  assert.doesNotMatch(body, /subagent|synthesizer|File each Backlog item/);
 });
 
 test("inherit-parent selects native inheritance explicitly", () => {
-  for (const name of ["poteto-mode", "setup-pstack", "arena", "swarm", "reflect"]) {
+  for (const name of ["poteto-mode", "setup-pstack", "arena", "swarm"]) {
     assert.ok(skill(name).includes('model: "inherit"'), name);
     assert.doesNotMatch(skill(name), /Omit `model` when[^.]*inherit-parent/);
   }
@@ -55,9 +56,8 @@ test("inherit-parent selects native inheritance explicitly", () => {
 
 test("unconfigured panels retain upstream's three seats without fixed models", () => {
   assert.match(skill("arena"), /(?:run|use) three runners/);
-  assert.match(skill("architect"), /(?:run|use) three runners/);
   const setup = skill("setup-pstack");
-  for (const role of ["arena runners", "architect runners", "interrogate reviewers"]) {
+  for (const role of ["arena runners", "interrogate reviewers"]) {
     assert.ok(setup.includes(`${role}: inherit-parent, inherit-parent, inherit-parent`), role);
   }
 });
@@ -71,16 +71,15 @@ test("model setup preserves role-relative effort independently of model identiti
     "perf-issue": "xhigh",
     hillclimb: "xhigh",
     "judgment and prose": "xhigh",
-    "hardest tasks": "xhigh",
-    "reflect tooling": "high",
-    "reflect judgment, divergent, synthesizer": "xhigh",
     "arena runners": "high",
     "arena cross-judge pool": "high",
     "swarm workers": "high",
-    "architect runners": "high",
     "interrogate reviewers": "high",
   };
   assert.deepEqual(Object.fromEntries(rows), expected);
+  const template = setup.split("### 7. Write the file")[1].split("```")[1];
+  const roles = template.split("\n").filter(line => line && !line.startsWith("#")).map(line => line.split(": ")[0]);
+  assert.deepEqual(roles, Object.keys(expected));
   assert.match(setup, /at or below/);
   assert.match(setup, /supported/);
   assert.ok(setup.includes("feature, refactoring: inherit-parent"));
@@ -99,7 +98,7 @@ test("setup offers three budgets and migrates the old unlimited budget", () => {
 test("dispatch caps reasoning and keeps configured panels and verification at their listed levels", () => {
   const mode = skill("poteto-mode");
   const panelRule = mode.split("\n").find(line => line.includes("Panel seats keep their listed level"));
-  for (const role of ["arena runners", "arena cross-judge pool", "architect runners", "interrogate reviewers"]) {
+  for (const role of ["arena runners", "arena cross-judge pool", "interrogate reviewers"]) {
     assert.ok(panelRule?.includes(`\`${role}\``), role);
   }
   assert.match(mode, /No role runs above xhigh/);
@@ -117,7 +116,7 @@ test("canonical setup configures models without introducing global task-routing 
 });
 
 test("trivial edits retain their configured worker-role routing", () => {
-  assert.match(skill("poteto-mode"), /Trivial mechanical edits go to (?:your|the).*`swarm workers`/);
+  assert.match(skill("poteto-mode"), /trivial mechanical edits read `swarm workers`/i);
 });
 
 test("shared Pi procedures have real reference targets", () => {
