@@ -7,12 +7,20 @@ Also imported from the same commit: `cursor-team-kit/skills/{deslop,control-ui,c
 
 The `upstream` branch holds the original import verbatim. `main` carries the Pi adaptations.
 
+## Versioning
+
+Use `<upstream-version>-pi.<revision>` in `package.json` and tag that commit with a `v` prefix.
+The upstream version identifies the release we compared against, not a verbatim import. Start
+at `pi.0` for each new upstream release and increment the revision for Pi-only releases.
+Record the upstream commit and exceptions below. The `upstream` branch tracks the original
+import separately.
+
 ## Partial ports after the baseline
 
 ### Selected changes through v0.15.51
 
 Source: [cursor/plugins@aa9d1df](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack).
-This is a partial port. The import baseline and package version are unchanged.
+Pi release: `v0.15.51-pi.0`. This is a partial port. The import baseline remains v0.15.25.
 
 - `reframe`, `no-prose`, Eval, `worker.md`, and the shorter principles, writing skills, Arena,
   poteto-mode, Babysit and Opening a PR follow this tree. All 24 principle files, `unslop`
