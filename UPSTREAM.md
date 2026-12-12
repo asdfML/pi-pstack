@@ -9,6 +9,25 @@ The `upstream` branch holds the original import verbatim. `main` carries the Pi 
 
 ## Partial ports after the baseline
 
+### Selected changes through v0.15.51
+
+Source: [cursor/plugins@aa9d1df](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack).
+This is a partial port. The import baseline and package version are unchanged.
+
+- `reframe`, `no-prose`, Eval, `worker.md`, and the shorter principles, writing skills, Arena,
+  poteto-mode, Babysit and Opening a PR follow this tree. All 24 principle files, `unslop`
+  and `worker.md` match it byte for byte. Pi uses `/skill:` commands, absolute worker paths,
+  project skill directories, transcript receipts, external Lessons and configured tools and models.
+- Statechart takes the Windows and CRLF fixes from [0b46ec3](https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3),
+  before Lean 4. See [source differences](PORTING.md#minimal-verified-upstream-corrections).
+- Setup maps `unlimited` to `large`. Dispatch caps reasoning at `xhigh` and keeps panel levels
+  fixed. Show-me-your-work requires another vendor for trail review. No automatic speed selection.
+- Keep Orchestrate, multi-phase plans with `check-plan.mjs`, parallel Architect and Reflect,
+  and their model roles. Keep the user-selected `hardest tasks` role, retired upstream, with
+  an `xhigh` base. Do not import fixed model defaults or Lean 4.
+
+### v0.15.42
+
 Existing-workflow and minor fixes are partially ported through
 cursor/plugins@bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7, the pinned v0.15.42 tree. This is not a
 full v0.15.42 import or a package version bump. The original v0.15.25 baseline above remains.
@@ -40,8 +59,8 @@ checked against installed Pi 1.5.2 and pi-subagents 0.88.1 documentation and sou
 new package dependency pins. This cleanup does not change the baseline or claim a full release.
 
 The remaining feature import adds formal verification generation and maintenance, statechart with
-its upstream implementation and corpus, and ketchup-video. Of Statechart's 406 supporting script
-files, 404 are byte-identical to upstream. Two files contain minimal type-only fixes for strict
+its upstream implementation and corpus, and ketchup-video. At that revision, 404 of Statechart's 406 supporting script
+files were byte-identical to upstream. Two files contain minimal type-only fixes for strict
 TypeScript builds. `skills/statechart/scripts/run.ts` annotates the shared `common` object to retain
 its `exit` type. `skills/statechart/scripts/test/cli.test.ts` wraps two callbacks in async blocks that
 await `signalWhile` without returning its phase objects. The imported corpus, pinned dependencies,

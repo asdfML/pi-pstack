@@ -70,8 +70,8 @@ What remains:
   `provider/id[:level]` or `inherit-parent`. The latter launches with `model: "inherit"`;
   omitting `model` can select an agent default instead.
 - **Model capabilities differ.** Budgets adjust each role's base effort, then select a supported
-  level at or below the target and configured ceiling without changing model identity. Priority
-  service is conditional on runtime and model support and the user's cost and quota policy.
+  level at or below the target, `xhigh`, and Pi's configured ceiling without changing model identity.
+  The cap and panel rules are instructions for pstack agents, not a global Pi setting.
 - **Context inheritance is configurable.** Package agents explicitly inherit project and global
   context. User overrides can disable it. The global Lessons offer does not guarantee propagation
   to unrelated agents.
@@ -80,7 +80,10 @@ What remains:
 
 The original import remains v0.15.25. Existing-workflow and minor changes are partially ported
 from `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, not a full v0.15.42 import. The
-[coverage manifest](docs/guide/upstream-01542-coverage.md) classifies every changed-existing file.
+[coverage manifest](docs/guide/upstream-01542-coverage.md) classifies changes at that revision.
+[Selected changes through v0.15.51](UPSTREAM.md#selected-changes-through-v01551) include Windows
+support for Statechart, but not Lean 4. We retain parallel Architect and Reflect, Orchestrate,
+and the multi-phase plan validator.
 
 - Formal verification generation and maintenance, statechart, and ketchup-video are imported.
   Statechart retains its pinned TLC, Java and test dependencies. Rendering uses the user's chosen
@@ -98,6 +101,7 @@ from `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, not a full v0.15.42 import. The
   of other installed skills, never their installed cache, and never pushes or opens a PR.
 - Same-vendor cross-judging is skipped, not replaced with a judge from another connection to the
   same vendor. Arena still runs candidates and parent selection and discloses the omission.
+  Show-me-your-work reports an unavailable cross-vendor review in its Attention section.
 - Documentation and static checks are not live evaluations of How, Why, Recall, Interrogate,
   Arena, Sharpen, or Autopilot.
 

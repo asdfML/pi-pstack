@@ -71,7 +71,7 @@ test("model setup preserves role-relative effort independently of model identiti
     "perf-issue": "xhigh",
     hillclimb: "xhigh",
     "judgment and prose": "xhigh",
-    "hardest tasks": "max",
+    "hardest tasks": "xhigh",
     "reflect tooling": "high",
     "reflect judgment, divergent, synthesizer": "xhigh",
     "arena runners": "high",
@@ -80,10 +80,33 @@ test("model setup preserves role-relative effort independently of model identiti
     "architect runners": "high",
     "interrogate reviewers": "high",
   };
-  for (const [role, effort] of Object.entries(expected)) assert.equal(rows.get(role), effort, role);
+  assert.deepEqual(Object.fromEntries(rows), expected);
   assert.match(setup, /at or below/);
   assert.match(setup, /supported/);
   assert.ok(setup.includes("feature, refactoring: inherit-parent"));
+});
+
+test("setup offers three budgets and migrates the old unlimited budget", () => {
+  const setup = skill("setup-pstack");
+  const budgets = [...setup.matchAll(/^- `([a-z]+) — ([a-z]+) reasoning`$/gm)];
+  assert.deepEqual(budgets.map(([, label, level]) => [label, level]), [
+    ["large", "xhigh"], ["medium", "high"], ["small", "medium"],
+  ]);
+  assert.match(setup, /`# budget: unlimited` line becomes `large`/);
+  assert.match(setup, /supported suffix at `xhigh` or below/);
+});
+
+test("dispatch caps reasoning and keeps configured panels and verification at their listed levels", () => {
+  const mode = skill("poteto-mode");
+  const panelRule = mode.split("\n").find(line => line.includes("Panel seats keep their listed level"));
+  for (const role of ["arena runners", "arena cross-judge pool", "architect runners", "interrogate reviewers"]) {
+    assert.ok(panelRule?.includes(`\`${role}\``), role);
+  }
+  assert.match(mode, /No role runs above xhigh/);
+  assert.match(mode, /lower it one step for judgment, and two or more steps for routine work/);
+  assert.match(mode, /Verification always runs on the `swarm workers` model and level/);
+  assert.match(mode, /including fallbacks.*`xhigh`/);
+  assert.doesNotMatch(mode, /request accelerated service/);
 });
 
 test("canonical setup configures models without introducing global task-routing policy", () => {

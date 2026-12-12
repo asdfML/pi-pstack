@@ -31,7 +31,7 @@ Reference for humans syncing upstream. Agents never read this file.
 | `subagent_type: poteto-agent` | `agent: "poteto-agent"` |
 | `run_in_background: true` | `async: true` |
 | `model: <slug>` | `model: "<provider>/<id>[:<thinking>]"` from the user's roles file |
-| `-fast` model slugs, fast mode | no fixed slugs; request accelerated service only when the selected model and runtime support it and the user's cost and quota policy permits it |
+| `-fast` model slugs, fast mode | no fixed slugs or automatic service tier selection; keep the user's model and provider settings |
 | `~/.cursor/rules/pstack-models.mdc` | `pstack/models.md` in `$PI_CODING_AGENT_DIR`, else `~/.pi/agent`; 13 editable role assignments |
 | `inherit-parent` role alias | explicit `model: "inherit"`, without a reasoning override; omission can select agent defaults |
 | `environment: "cloud"` | local runnable checkouts per [Pi isolation](skills/poteto-mode/references/pi-isolation.md), not separate VMs |
@@ -84,7 +84,8 @@ skill tree. The guide owns the inventory. It does not traverse `node_modules` or
 
 ## Intentional upstream exceptions
 
-The comparison target is pstack v0.15.42 at `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`.
+The comparison target for the original coverage manifest is pstack v0.15.42 at `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`.
+[Selected changes through v0.15.51](UPSTREAM.md#selected-changes-through-v01551) supersede those entries where noted.
 The original import baseline remains v0.15.25. This is a documented partial port, not a claim that
 all files from a newer release were imported. The [coverage manifest](docs/guide/upstream-01542-coverage.md)
 records the file-level dispositions.
@@ -98,7 +99,7 @@ A preferred phrasing, an extra workflow gate, or a different architecture is not
 |---|---|---|
 | Worker API and lifecycle | Pi uses `subagent`, asynchronous completion notifications, supported `steer` and `resume` actions, and explicit report `output` bindings. A transcript fork is not a copy of another worker's checkout or process. | Fresh workers for independent tasks, complete context in briefs, ownership of results and bounded retries. |
 | Model selection | User-selected roles live in `pstack/models.md` in the Pi agent directory. There are no fixed provider or model defaults. `inherit-parent` launches with native `model: "inherit"`, not omission. | Editable role assignments, same-family fallback, default panel sizes and explicit custom panel lengths. |
-| Reasoning budgets | Role-relative effort is clamped to levels the selected model and Pi support, without changing model identity. Priority service requires actual runtime support and the user's cost policy. | Upstream effort differences between roles and budget offsets. |
+| Reasoning budgets | Setup applies one of three budgets to each role. Select a supported level at or below `xhigh` and Pi's ceiling, without changing model identity. | At launch panel seats keep their listed levels. Verification uses the worker level. Other roles adjust to the task. |
 | Review independence | Model identity determines family and vendor, not the provider connection name. Missing independence is disclosed. | Arena skips an ineligible cross-vendor judge as upstream permits. Orchestrate still requires an eligible different-family verifier for a merge pass. No same-vendor waiver is invented. |
 | Agent context | Package agent profiles inherit project and global context, subject to user overrides. Hidden workflow skills are reached through an explicit path, with package discovery as fallback. | Workers receive their instructions and external Lessons. Setup does not maintain a separate default-reading framework. Read-only profiles narrow the tool list but still allow shell commands; they are not filesystem or network sandboxes. |
 | Isolation | Local workers use runnable separate checkouts and scoped dirty-input transfer rather than assuming separate machines. Shared host resources need separate ports/resources or serialization. | Independent attempts, one writer per checkout, protected Git state and honest verification limits. |
@@ -107,7 +108,7 @@ A preferred phrasing, an extra workflow gate, or a different architecture is not
 | Transcripts | Pi session JSONL must be attributed to the intended parent and active branch. Child receipts identify child reports. See [Pi transcripts](skills/poteto-mode/references/pi-transcripts.md). | The correct task window and evidence, without scanning unrelated private sessions or substituting a child's session. |
 | External tools | [Integration bindings](skills/poteto-mode/references/integrations.md) select the project's forge, CI and evidence sources. Shared source recipes retain usable lookup instructions without the retired dispatcher. | Mandatory evidence searches, live-state checks and publication safety. Installed tools never override an explicit binding. An unbound GitHub remote retains the documented package forge default. |
 | Skill amendments | Changes learned during use of pstack become external Lessons. Other installed skills are copied to an approved project/user location before editing. | User approval, safe mutation boundaries and Reflect's prohibition on push or PR creation. |
-| Skill authoring | Pi's skill documentation and the authoring playbook replace an unavailable platform helper. Ordinary agent-facing prose reads only the prose guidance, not the skill-publication workflow. Generated project skills use `.agents/skills/`. | Frontmatter, resolvable references, demonstrated checks and the generated formal skill's coverage/sync record. |
+| Skill authoring | Pi's skill documentation and the authoring playbook replace an unavailable platform helper. Ordinary prose uses `unslop`, not the skill-publication workflow. Generated project skills use `.agents/skills/`. | Frontmatter, resolvable references, demonstrated checks and the generated formal skill's coverage/sync record. |
 | Structured questions | Automate-me offers four options per question, the overlap between upstream's four-to-six range and Pi's two-to-four limit. | The original minimum breadth, one or two questions, multi-select categories and free-form follow-up. |
 | Chart rendering | The Mermaid renderer is user-selected. The full upstream Pele recipe remains available when selected. | Statechart semantics, bug marks, graph limits and readable chart/report handoff. Pinned TLC/Java dependencies are implementation requirements, not a mandatory renderer or service. |
 | Video delivery | Embed video only when the client supports it; otherwise link the rendered file. Pi has no native video message-content variant. | The original catch-up window, read-only exception outside the repository, calls-only render failure, subtitles and validation of the rendered file before either delivery form. |
@@ -122,9 +123,10 @@ framework. Callers keep their original task-specific obligations.
 
 ### Minimal verified upstream corrections
 
-The Statechart import includes 406 supporting files. Of those, 404 remain byte-identical to the
-comparison source, including the corpus and pinned dependencies. Two files need strict TypeScript
-corrections under the supplied configuration:
+Of Statechart's 408 supporting files, 405 match `0b46ec3` byte for byte, including the corpus
+and pinned dependencies. [`scripts/kill.ts`](skills/statechart/scripts/kill.ts) documents the
+intentional empty catch for the local lint check. Two files need strict TypeScript corrections
+under the supplied configuration:
 
 - [`scripts/run.ts`](skills/statechart/scripts/run.ts) annotates the common result with a type
   derived from the existing `CheckResult`. This prevents literal exit codes widening to `number`.

@@ -65,7 +65,7 @@ When you're back, ask for the run in review form:
 /skill:show-me-your-work catch me up on what you did last night
 ```
 
-Before the skill hands back its summary, it spawns a reviewer on a different model family to read the trail and the transcript, or discloses a same-family fallback when no other family is available. The reply ends with an Attention section listing what deserves your scrutiny. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
+Before the skill hands back its summary, it spawns a reviewer on another vendor's model to read the trail and the transcript. If no eligible reviewer can run, it tells you why the review did not run. The reply ends with an Attention section listing what deserves your scrutiny. Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.
 
 For a quick status instead of an audit, run [`/skill:ketchup`](../../skills/ketchup/SKILL.md) in the chat that ran the work. It reads only, and tells you in plain words what changed since your last message, with the screenshots and small diagrams the work produced. Then it lists each call waiting on you, such as a merge, an approval, or a choice between options, with its pick, the evidence, and the risk, so you can decide from the reply alone.
 
@@ -95,7 +95,7 @@ Owners push each finished unit before starting the next. Fix rounds keep their v
 
 ## Run many projects in parallel
 
-Give one coordinator session to each project. The coordinator doesn't write code. It directs subagents, which run on this machine in their own worktrees, so the machine and the Pi session stay up while the work runs. That's the shape the Orchestrate playbook expects. Start your prompts to the coordinator with `/skill:poteto-mode`, and the subagents it spawns follow the playbooks. Each PR has one owner from build through merge and an independent verifier for its current head. The coordinator keeps the tracker at `orchestrate/project-slug/notes.md` under the shared store, `.pi/pstack/store/` in the main checkout, with briefs and evidence beside it so a fresh session can pick the project back up. Orchestrate uses native subagent completions and available PR/CI subscriptions, not a bookkeeping CLI or polling loop.
+Give one coordinator session to each project. The coordinator doesn't write code. It directs subagents, which run on this machine in their own worktrees, so the machine and the Pi session stay up while the work runs. That's the shape the Orchestrate playbook expects. Start your prompts to the coordinator with `/skill:poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review. Each PR has one owner from build through merge and an independent verifier for its current head. The coordinator keeps the tracker at `orchestrate/project-slug/notes.md` under the shared store, `.pi/pstack/store/` in the main checkout, with briefs and evidence beside it so a fresh session can pick the project back up. Orchestrate uses native subagent completions and available PR/CI subscriptions, not a bookkeeping CLI or polling loop.
 
 A few habits help:
 

@@ -18,10 +18,24 @@ test("Sharpen keeps its preliminary answers and is not restricted to a prompt-on
   assert.doesNotMatch(text("docs/guide/02-poteto-mode.md"), /returns only the rewritten prompt/);
 });
 
-test("Pi adapters preserve prose-only guidance, urgency, Lessons and selected model identities", () => {
-  const mode = text("skills/poteto-mode/SKILL.md");
-  assert.ok(mode.includes("Agent-facing prose also follows the prose guidance in"));
-  assert.ok(mode.includes("meaning CI or trunk is red or a person is blocked on the result right now"));
+test("Pi passes the same absolute worker instruction to direct and nested agents", () => {
+  const kickoff = "Read <path>/worker.md before anything else.";
+  for (const file of ["SKILL.md", "worker.md"]) {
+    const body = text(`skills/poteto-mode/${file}`);
+    assert.ok(body.includes(kickoff), file);
+    assert.match(body, /absolute path/);
+  }
+  assert.match(text("agents/poteto-agent.md"), /Read `worker.md` first/);
+});
+
+test("trail review requires another vendor, not a different effort on the same model", () => {
+  const trail = text("skills/show-me-your-work/SKILL.md");
+  assert.match(trail, /another vendor's model/);
+  assert.match(trail, /cross-vendor review did not run/);
+  assert.doesNotMatch(trail, /use another reasoning level/);
+});
+
+test("Pi adapters preserve Lessons and selected model identities", () => {
   const babysit = text("skills/poteto-mode/playbooks/babysit.md");
   assert.ok(babysit.includes("candidate in the project lessons file"));
   assert.ok(text("skills/architect/references/runner-prompt.md").includes("each on its selected model"));

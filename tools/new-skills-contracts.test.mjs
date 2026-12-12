@@ -3,17 +3,29 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
-const names = ["create-formal-verification-skill", "maintain-formal-verification-skill", "statechart", "ketchup-video"];
+const names = ["create-formal-verification-skill", "maintain-formal-verification-skill", "statechart", "ketchup-video", "reframe", "no-prose"];
 const text = (path) => readFileSync(new URL(path, root), "utf8");
 const skill = (name) => text(`skills/${name}/SKILL.md`);
 
-test("all four upstream features are explicitly invocable Pi skills", () => {
+test("imported upstream features are explicitly invocable Pi skills", () => {
   for (const name of names) {
     const body = skill(name);
     assert.match(body, new RegExp(`^name: ${name}$`, "m"));
     assert.match(body, /^disable-model-invocation: true$/m);
     assert.ok(body.includes(`/skill:${name}`), name);
   }
+});
+
+test("no-prose uses project skills and Eval follows only attributable Pi transcripts", () => {
+  const audit = skill("no-prose");
+  for (const path of [".pi/skills/", ".agents/skills/", "../poteto-mode/playbooks/eval.md"]) {
+    assert.ok(audit.includes(path), path);
+  }
+  assert.match(audit, /Never edit installed skills/);
+  const evaluation = text("skills/poteto-mode/playbooks/eval.md");
+  assert.ok(evaluation.includes("../references/pi-transcripts.md"));
+  assert.match(evaluation, /receipt or status/);
+  assert.match(evaluation, /vendor other than yours/);
 });
 
 test("formal verification retains mutation, sync and product-code boundaries", () => {

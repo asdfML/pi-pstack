@@ -26,9 +26,11 @@ Run:
 
 Out of the box every role selects your session's model without a reasoning override. The 13 roles remain editable text assignments. Missing panel configuration gives Arena, Architect, and Interrogate three inherited seats each; an explicit list sets its own length.
 
-The budget adjusts each explicit model's role-relative effort. Hardest tasks start at `max`, ordinary code, prose, and judgment at `xhigh`, and workers, tooling, and panels at `high`. `unlimited` raises the base one step, `large` keeps it, `medium` lowers it one step, and `small` lowers it two. Setup chooses the highest supported level at or below that target and the configured ceiling, without changing the model identity. `inherit-parent` stays suffix-free. The role table in setup step 5 gives the exact assignments.
+Choose one budget for all roles. Code, prose, and judgment start at `xhigh`, and workers, tooling, and panels at `high`. `large` keeps those levels, `medium` lowers them one step, and `small` lowers them two. Setup writes each explicit model's supported level at or below the target and Pi's ceiling. `inherit-parent` stays suffix-free. The role table in setup step 5 gives the exact assignments.
 
-You only override what you care about. A role with no line in the file runs on your session's model. To restore that, delete the role's line. A rerun of `/skill:setup-pstack` starts from the file you have and keeps your choices.
+The `# budget` line records the choice. Editing that line alone does not change the levels. At launch, panel seats keep their listed levels and verification uses the `swarm workers` model and level. For other roles, poteto-mode raises the level one step for the hardest work, lowers it one for judgment, and two or more for routine work. No role runs above `xhigh`.
+
+You only override what you care about. A role with no line in the file runs on your session's model. To restore that, delete the role's line. A rerun of `/skill:setup-pstack` keeps model identities and panel lists but recalculates the levels, including panel entries. Review any custom levels before confirming.
 
 Set a role to `inherit-parent` and pstack launches it with `model: "inherit"`. Omitting `model` can select an agent default instead. Any other value is a `provider/id[:level]` whose model `subagent({ action: "models" })` lists and whose level Pi supports. For a diverse review panel, give its entries models from different vendors. Arena's cross-judge eligibility and skip rules live in the [Arena skill](../../skills/arena/SKILL.md). For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `/skill:swarm` worker unless a race names a model for each arm.
 
@@ -61,7 +63,7 @@ Pick something real but small, and describe it the way you'd describe it to a co
 /skill:poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
-Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt. If `/skill:poteto-mode` skips a step, the step stays in the list with `skip: <reason>`, so you can see what it chose not to do.
+Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
 
 From here you can type normal follow-ups. `/skill:poteto-mode` attaches the skill to one message, and it fades as the chat moves on, so start each new task with it. For automatic routing, use the [manual opt-in recipe](./09-make-it-yours.md#opt-into-automatic-routing-manually). It is separate from setup.
 

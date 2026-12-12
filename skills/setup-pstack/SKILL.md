@@ -31,13 +31,12 @@ Run `subagent({ action: "models" })`. It lists the models a subagent can use, as
 
 ### 4. Load current state
 
-The default for every role is `inherit-parent`. Pass `model: "inherit"` to select the current parent model, without a thinking suffix or override. Omitting `model` instead allows Pi's agent overrides and defaults to select a different model. The role list is the file shape in step 7 below. If `pstack/models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from the defaults. A line whose role is not in step 7 is from a retired role. Drop it.
+The default for every role is `inherit-parent`. Pass `model: "inherit"` to select the current parent model, without a thinking suffix or override. Omitting `model` instead allows Pi's agent overrides and defaults to select a different model. The role list is the file shape in step 7 below. If `pstack/models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from the defaults. A line whose role is not in step 7 is from a retired role. Drop it. A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`. Tell the user which values you replaced.
 
 ### 5. Budget, map, and confirm
 
-**(a) Ask for a budget.** Use a structured question tool when one is available, otherwise ask in plain text. Offer these four options with these exact labels, and name the current budget when the file records one. With no file, say that the defaults select the parent model without overriding reasoning, so the budget applies only to roles the user assigns an explicit model.
+**(a) Ask for a budget.** Use a structured question tool when one is available, otherwise ask in plain text. Offer these three options with these exact labels, and name the current budget when the file records one. With no file, say that the defaults select the parent model without overriding reasoning, so the budget applies only to roles the user assigns an explicit model.
 
-- `unlimited — max reasoning`
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
@@ -51,7 +50,7 @@ The default for every role is `inherit-parent`. Pass `model: "inherit"` to selec
 | `perf-issue` | `xhigh` |
 | `hillclimb` | `xhigh` |
 | `judgment and prose` | `xhigh` |
-| `hardest tasks` | `max` |
+| `hardest tasks` | `xhigh` |
 | `reflect tooling` | `high` |
 | `reflect judgment, divergent, synthesizer` | `xhigh` |
 | `arena runners` | `high` |
@@ -60,17 +59,17 @@ The default for every role is `inherit-parent`. Pass `model: "inherit"` to selec
 | `architect runners` | `high` |
 | `interrogate reviewers` | `high` |
 
-`large` keeps the base, `unlimited` raises it one step, `medium` lowers it one step, and `small` lowers it two steps, clamped on the ladder `low`, `medium`, `high`, `xhigh`, `max`. Most roles start at `xhigh`, and each budget label names where those land. Replace only the reasoning suffix of each explicit model, panel entries included. `inherit-parent` takes no suffix and does not change.
+`large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the reasoning suffix of every explicit model in the role, panel entries included, to the role's target. `inherit-parent` takes no suffix and does not change.
 
-Use the current Pi model metadata (`reasoning` and `thinkingLevelMap`) to choose the highest supported level at or below the target and any configured thinking ceiling. A non-reasoning model supports only `off`. For reasoning models without a level map, Pi core supports through `high`; `null` excludes a level and `xhigh` and `max` require explicit mappings. Select the level before launch rather than relying on Pi's runtime clamp, which can choose a higher level. The lower fallback ladder also includes `minimal` and `off`. If no supported level fits, or metadata is unavailable, mark the role as needing a choice. Never substitute a different model merely to obtain an effort level. Do not rewrite Pi defaults or agent overrides. Per-run model selection follows Pi's normal precedence; configured thinking defaults, ceilings and model-scope policies still apply.
+Use the current Pi model metadata (`reasoning` and `thinkingLevelMap`) to choose the highest supported level at or below the target and any configured thinking ceiling. A non-reasoning model supports only `off`. For reasoning models without a level map, Pi core supports through `high`; `null` excludes a level and `xhigh` requires an explicit mapping. Select the level before launch rather than relying on Pi's runtime clamp, which can choose a higher level. The lower fallback ladder also includes `minimal` and `off`. If no supported level fits, or metadata is unavailable, mark the role as needing a choice. Never substitute a different model merely to obtain an effort level. Do not rewrite Pi defaults or agent overrides. Per-run model selection follows Pi's normal precedence; configured thinking defaults, ceilings and model-scope policies still apply.
 
-**(c) Show the roles and confirm.** Show every role with its value, marking any model not in the detected set as needing a choice. Also list each line step 4 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` as the options. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, `inherit-parent` entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a model vendor other than the parent's, in list order, so order it by preference. Follow Arena's Phase C eligibility and skip rules. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show the roles and confirm.** Show every role with its value, marking any model not in the detected set as needing a choice. Also list each line step 4 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` as the options. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, `inherit-parent` entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a model vendor other than the parent's, in list order, so order it by preference. Follow Arena's Phase C eligibility and skip rules. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 **(d) Check panel diversity.** A panel catches more when its entries come from different model families. If every panel entry resolves to one family, `inherit-parent` included, tell the user that model diversity is reduced. When the detected set has models from another family, offer to put them on the panels.
 
 ### 6. Validate
 
-Every base `provider/id` written must be in the detected set, with a supported suffix within the configured thinking ceiling and model scope. `inherit-parent` needs no suffix validation and remains subject to Pi's runtime policies. If a chosen model or level is not available, stop and ask again.
+Every base `provider/id` written must be in the detected set, with a supported suffix at `xhigh` or below, within the configured thinking ceiling and model scope. `inherit-parent` needs no suffix validation and remains subject to Pi's runtime policies. If a chosen model or level is not available, stop and ask again.
 
 ### 7. Write the file
 

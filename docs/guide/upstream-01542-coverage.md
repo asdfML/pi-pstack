@@ -11,6 +11,25 @@ integration/model adaptations. `Keep` means the local equivalent already meets t
 Static validation does not establish live workflow behavior. The
 [intentional exceptions](../../PORTING.md#intentional-upstream-exceptions) give the rationale for each necessary adaptation.
 
+## Later partial port through v0.15.51
+
+The following rows supersede the original inventory for the selected changes from
+`bf0c7cd` to `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`. Paths under `skills/` name the
+skill's `SKILL.md` unless a file is specified.
+
+| Path | Disposition and scope |
+|---|---|
+| `skills/reframe`, `skills/no-prose` | Port. Pi command names, project skills, installed-package boundary and transcript receipts. |
+| `skills/principle-*`, `skills/unslop`, `skills/technical-writing` | Port the 14 shortened principles and both writing skills. Only the technical-writing command name differs. |
+| `skills/poteto-mode`, `skills/poteto-mode/worker.md`, `agents/poteto-agent.md` | Port shorter triggers, replies, playbook index, handoffs and nested worker instructions. Keep Pi lifecycle, model roles, Store, Lessons, Integrations and Orchestrate. |
+| `skills/arena`, `skills/poteto-mode/playbooks/eval.md` | Port shorter runner and judge rules and experiment controls. Keep configured models and Pi transcripts. |
+| `skills/benchmark-checklist`, `skills/poteto-mode/playbooks/{opening-a-pr,babysit,autopilot-full,autopilot-stack,feature}.md` | Port shorter PR workflows, rebase ownership and updated references. Keep bound forge, CI and review bots. Shipping's queued watcher options already live in the forge recipe. |
+| `skills/poteto-help`, `skills/poteto-help/references/recipes.md`, `docs/guide/{01,02,05,06,07,09}-*.md`, `docs/guide/inventory.md` | Port examples, routes and counts in the guide, not the minimal README. |
+| `skills/statechart`, `skills/statechart/scripts/{frontends/dot,janitor,kill,run,statechart,test/cli.test,test/messages.test}.ts` | Port only `0b46ec399d55f2829e88822998f53b84944837d3` for native Windows and CRLF. [Source differences](../../PORTING.md#minimal-verified-upstream-corrections). Defer Lean 4. |
+| `skills/architect`, `skills/reflect`, `skills/poteto-mode/playbooks/{orchestrate,multi-phase-plan}.md`, `skills/poteto-mode/scripts/check-plan*` | Keep parallel design and review, Orchestrate, plan validation, supporting references and tests. |
+| `skills/setup-pstack`, `skills/poteto-mode` and model references elsewhere | Port the three budgets, `unlimited` migration, `xhigh` cap and fixed panel levels at dispatch. Remove automatic speed selection. Keep the user-selected `hardest tasks` role at `xhigh` and the Architect and Reflect roles. Exclude fixed model defaults, other runtimes and package version changes. |
+| `skills/show-me-your-work`, `skills/poteto-mode/playbooks/bug-fix.md` | Port cross-vendor trail review and the corrected investigation handoff. Disclose unavailable review rather than substituting another reasoning level. |
+
 ## Changed-existing inventory
 
 | Path | Disposition and scope |
