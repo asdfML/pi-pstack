@@ -76,8 +76,8 @@ What remains:
 The original import remains v0.15.25. Existing-workflow and minor changes are partially ported
 from `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`, not a full v0.15.42 import. The
 [coverage manifest](docs/guide/upstream-01542-coverage.md) classifies changes at that revision.
-[Selected changes through v0.15.51](UPSTREAM.md#selected-changes-through-v01551) include Windows
-support for Statechart, but not Lean 4.
+[Selected changes through v0.15.51](UPSTREAM.md#selected-changes-through-v01551) include native Windows support for TLA+ and a Lean 4 mode pinned to `v4.34.1`.
+Automatic Lean installation covers macOS and Linux on ARM64 and x86-64.
 
 - Formal verification generation and maintenance, statechart, and ketchup-video are imported.
   Statechart retains its pinned TLC, Java and test dependencies. Rendering uses the user's chosen
@@ -91,14 +91,14 @@ support for Statechart, but not Lean 4.
 - Documentation and static checks are not live evaluations of How, Why, Recall, Interrogate,
   Arena, Sharpen, or Autopilot.
 
+## Automation requirements
+
+- [make-bot-ui](skills/make-bot-ui/SKILL.md) needs a webhook receiver and server-side secret storage.
+- [Benny](automations/benny/README.md) needs a runner, a source of authenticated message events,
+  thread-safe chat actions, a tracker, a forge and an app-control adapter. The pack ships disabled.
+
 ## Removed from the port
 
-- `make-bot-ui`. Built on Cursor's Grok Bot webhook routines (`update_state`). Pi has no
-  equivalent.
-- `automations/benny`. Two Cursor Automations for Slack issue reports: one triages each report,
-  the other reproduces confirmed bugs and may draft a fix. They run on Cursor's cloud automation
-  product with Slack triggers. A Pi version could start each stage with a scheduled `subagent`
-  run, an external trigger, or herdr, and read Slack through an MCP server.
 - `plugin.json` and `.cursor-plugin/plugin.json`, the Cursor plugin manifests. `package.json` is
   the Pi manifest.
 

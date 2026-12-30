@@ -117,7 +117,9 @@ Every loop above still waits for you to start it. A scheduled or event-driven au
 - Every stage can stop the line. Triage can decide the report is expected behavior, repro can fail to reproduce it, and the fixer can judge the change too risky. Each of those outcomes is useful, because it keeps bad work from reaching the next stage, where it costs more to undo.
 - Every stage hands over evidence. Repro attaches screenshots and video of the broken state, and the fix attaches before-and-after proof. A human can then check that the agent fixed the right thing before reading a line of code.
 
-pi-pstack doesn't ship such a line yet. A scheduled `subagent` run (`schedule.create` in pi-subagents) can start one stage on a timer, and each stage follows the two rules above.
+[Benny](../../automations/benny/README.md) ships two automation templates for this workflow. Point Pi at [FOR_AGENTS.md](../../automations/benny/FOR_AGENTS.md) and name the target repository. Setup checks chat, tracker, forge and app-control access. Review the drafts and test with a harmless report before enabling them.
+
+For a button or dashboard that wakes a bot, run [`/skill:make-bot-ui`](../../skills/make-bot-ui/SKILL.md). It needs a webhook receiver. The local server keeps the sender key out of the browser.
 
 **Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give the goal a predicate that can pass or fail.
 

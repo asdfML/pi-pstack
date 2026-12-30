@@ -20,21 +20,25 @@ import separately.
 ### Selected changes through v0.15.51
 
 Source: [cursor/plugins@aa9d1df](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack).
-Pi release: `v0.15.51-pi.0`. This is a partial port. The import baseline remains v0.15.25.
+Pi versions: `0.15.51-pi.0` and `0.15.51-pi.1`. The import baseline remains v0.15.25.
 
 - `reframe`, `no-prose`, Eval, `worker.md`, and the shorter principles, writing skills, Arena,
   poteto-mode, Babysit and Opening a PR follow this tree. All 24 principle files, `unslop`
   and `worker.md` match it byte for byte. Pi uses `/skill:` commands, absolute worker paths,
   project skill directories, transcript receipts, external Lessons and configured tools and models.
 - Statechart takes the Windows and CRLF fixes from [0b46ec3](https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3),
-  before Lean 4. See [source differences](PORTING.md#minimal-verified-upstream-corrections).
+  followed in `pi.1` by the Lean 4 compiler, tests, updated TLA+ instructions and rendering
+  recipe from `aa9d1df`. See [source differences](PORTING.md#minimal-verified-upstream-corrections).
+- `pi.1` adds [make-bot-ui](skills/make-bot-ui/SKILL.md) for the user's webhook service and
+  [Benny](automations/benny/README.md) as a dormant pack. Use the configured chat, tracker,
+  forge and runner. Both event templates and handlers use `message_ts` for the original message.
 - Setup maps `unlimited` to `large`. Dispatch caps reasoning at `xhigh` and keeps panel levels
   fixed. No automatic speed selection. The nine roles match upstream without fixed models.
 - Architect sketches two designs and calls Arena for large or contested work. Reflect reads the
   transcript itself. The five-step plan replaces the template and `check-plan`. Large programs
   route to `figure-it-out` instead of Orchestrate.
 - Unlike upstream, a fresh reviewer or judge can use the same model and provider as the author.
-  Eval and no-prose retain blinded grading. Lean 4 is not imported.
+  Eval and no-prose retain blinded grading.
 
 ### v0.15.42
 
@@ -80,7 +84,7 @@ client cannot embed video are the necessary adaptations. Both video delivery for
 require validation of the rendered file; Pi's native message content supports text and images, not
 video playback. The upstream Pele recipe is retained as an optional renderer recipe.
 
-Excluded items are make-bot-ui, fixed model defaults, other-harness installation instructions, and
+At v0.15.42 we excluded make-bot-ui, fixed model defaults, other-harness installation instructions, and
 direct mutation of installed skills. External Lessons already handle the last item. The Lessons
 runtime and the three cursor-team-kit skills are not refreshed by this partial port. Separately,
 root test dependencies were aligned to installed Pi 1.5.2 without changing extension code or guards.

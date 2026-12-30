@@ -119,7 +119,7 @@ framework. Callers keep their original task-specific obligations.
 
 ### Minimal verified upstream corrections
 
-Of Statechart's 408 supporting files, 405 match `0b46ec3` byte for byte, including the corpus
+Of Statechart's 496 supporting files, 493 match `aa9d1df` byte for byte, including the corpus
 and pinned dependencies. [`scripts/kill.ts`](skills/statechart/scripts/kill.ts) documents the
 intentional empty catch for the local lint check. Two files need strict TypeScript corrections
 under the supplied configuration:
@@ -140,10 +140,15 @@ The local documentation checker adapts the monorepo layout to this package's min
 guide-owned inventory. The denylist distinguishes actual periodic-loop commands from ordinary
 module paths such as `passes/loop-check.ts`. Their tests cover both valid inputs and real failures.
 
+### Automation adapters
+
+`make-bot-ui` uses the operator's webhook receiver and private network. Benny keeps the two
+operational instructions outside Pi's skill roots. Its [setup](automations/benny/skills/setup-benny/SKILL.md)
+uses configured integrations, a trusted trigger and a reviewed draft for each stage. The
+coordinator alone can open a draft fix. No deployment or automation activation occurs at install.
+
 ### Deliberate exclusions
 
-- The bot-specific UI helper needs a particular webhook environment that this port does not require.
-- The hosted automation pack is not replaced with a claimed equivalent local service.
 - Fixed model defaults, other-platform installation instructions and direct mutation of installed
   pstack skills are not imported.
 - The three team-kit skills retain their separately recorded import baseline and license. This port
@@ -170,7 +175,9 @@ When that strategy moves to a new toolkit version, bump this pin with it and run
 
 Statechart retains its own upstream Node test runner. Install its pinned test dependency in
 `skills/statechart/scripts`, then run `npm test` there. Set `TLA2TOOLS` to the pinned TLC 1.7.4 jar
-and `JAVA` to a working JDK binary for the complete suite; without the jar, TLC-dependent tests skip.
+and `JAVA` to a working JDK binary for live TLC checks. Set `LEAN_SYSROOT` to a Lean `v4.34.1`
+installation for live proof extraction. Without these tools the corresponding live tests skip;
+the committed TLC and Lean fixtures still run.
 On macOS, give the suite a canonical `TMPDIR`, obtained with
 `node -e 'console.log(require("node:fs").realpathSync(require("node:os").tmpdir()))'`.
 The upstream relative-symlink fixture otherwise constructs a broken link when `/var` aliases

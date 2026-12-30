@@ -125,6 +125,16 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
 
 [`/skill:statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug.
 
+## Inspect a Lean 4 proof
+
+```text
+/skill:statechart show the proof of Clean.main in Clean.lean and flag any unproven steps
+```
+
+Run `skills/statechart/scripts/statechart FILE.lean THEOREM --out DIR` with a new or empty output directory. The command requires Lean `v4.34.1`. Use a temporary copy of a trusted Lake project because elaboration can execute project code and write build files.
+
+Start with `lemmas.mmd` for dependencies. Open `proof.mmd` for tactic steps when present. `report.md` lists unproven paths, errors, native computation and custom axioms. `facts.json` contains the extracted facts. Exit 1 signals an audit finding. Exit 2 means the check could not run or validate its inputs. Keep the project's own build and axiom checks.
+
 ## Open the PR
 
 ```text

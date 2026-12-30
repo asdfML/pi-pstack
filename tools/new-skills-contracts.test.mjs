@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
-const names = ["create-formal-verification-skill", "maintain-formal-verification-skill", "statechart", "ketchup-video", "reframe", "no-prose"];
+const names = ["create-formal-verification-skill", "maintain-formal-verification-skill", "statechart", "ketchup-video", "reframe", "no-prose", "make-bot-ui"];
 const text = (path) => readFileSync(new URL(path, root), "utf8");
 const skill = (name) => text(`skills/${name}/SKILL.md`);
 
@@ -53,12 +53,29 @@ test("video retains its window, calls-only failure and rendered-frame verificati
 });
 
 test("statechart ships its actual executable and corpus without mandatory renderer selection", () => {
-  for (const path of ["scripts/statechart", "scripts/statechart.ts", "scripts/test/corpus/Counter/Counter.tla", "scripts/test/corpus/Counter/chart.mmd", "references/render.md"]) {
+  for (const path of ["scripts/statechart", "scripts/statechart.ts", "scripts/test/corpus/Counter/Counter.tla", "scripts/test/corpus/Counter/chart.mmd", "scripts/lean/Extract.lean", "scripts/test/lean-corpus/Clean/facts.json", "references/render.md"]) {
     assert.ok(existsSync(new URL(`skills/statechart/${path}`, root)), path);
   }
   assert.ok(statSync(new URL("skills/statechart/scripts/statechart", root)).mode & 0o111);
   assert.doesNotMatch(skill("statechart"), /Do not use a different renderer unless the user asks/);
   assert.ok(text("skills/statechart/references/render.md").includes("pele@1.9.0"));
+});
+
+test("Benny templates point to dormant handlers and supply their trigger fields", () => {
+  const pack = "automations/benny/";
+  const setup = text(`${pack}skills/setup-benny/SKILL.md`);
+  assert.deepEqual(JSON.parse(text("package.json")).pi.skills, ["./skills"]);
+  for (const stage of ["triage", "reproduce"]) {
+    const prompt = text(`${pack}templates/${stage}-automation-prompt.md`);
+    const [, handler] = prompt.match(/Read and follow `\.pi\/(automations\/benny\/skills\/[^/]+\/SKILL\.md)`/);
+    assert.ok(setup.includes(`.pi/${handler}`));
+    const body = text(handler);
+    const trigger = JSON.parse(prompt.split("```json\n")[1].split("```")[0]);
+    const fields = [...body.matchAll(/`trigger\.(\w+)`/g)].map(([, field]) => field);
+    assert.deepEqual(new Set(fields), new Set(Object.keys(trigger)));
+    assert.match(body, /Never post a root message in the source channel/);
+    assert.match(body, /The coordinator is the only chat poster/);
+  }
 });
 
 test("setup, help and guide expose imported features", () => {
